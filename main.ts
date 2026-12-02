@@ -34,7 +34,11 @@ function main(): void {
     );
   }
   const here = dirname(fileURLToPath(import.meta.url));
-  const outDir = join(here, "output");
+  // The grader runs this program as node /bot/main.ts with the output
+  // directory mounted at /output and MAKEFUN_OUTPUT_DIR set: honour it
+  // when present, and fall back to this repository's own output/ folder
+  // when running locally without the variable.
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "output");
   const outFile = join(outDir, "entry.txt");
   mkdirSync(outDir, { recursive: true });
   writeFileSync(outFile, line, "utf8");
