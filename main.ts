@@ -26,6 +26,13 @@ function buildWeekLine(beats: Array<[string, string]>): string {
 
 function main(): void {
   const line = buildWeekLine(weekdayBeats);
+  // The bounty gate accepts only 1–160 characters: refuse to write an
+  // out-of-range line rather than ship an entry the gate would reject.
+  if (line.length < 1 || line.length > 160) {
+    throw new Error(
+      `entry line is ${line.length} characters, outside the 1–160 gate`,
+    );
+  }
   const here = dirname(fileURLToPath(import.meta.url));
   const outDir = join(here, "output");
   const outFile = join(outDir, "entry.txt");
